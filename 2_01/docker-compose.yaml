@@ -1,0 +1,7 @@
+
+services:
+  logger:
+    container_name: logger
+    image: devopsdockeruh/simple-web-service:ubuntu
+    volumes:
+      - ./log.txt:/usr/src/app/text.log
