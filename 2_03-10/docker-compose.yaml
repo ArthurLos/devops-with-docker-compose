@@ -13,7 +13,22 @@ services:
     environment:
       - REQUEST_ORIGIN=http://localhost:5001
       - REDIS_HOST=redis
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=example
+      - POSTGRES_HOST=db
+      - POSTGRES_DATABASE=postgres
     restart: unless-stopped
+    depends_on:
+      - db
   redis:
     container_name: redis
     image: redis:8-alpine
+  db:
+    image: postgres:18
+    container_name: db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=example
+      - POSTGRES_HOST=localhost
+      - POSTGRES_DATABASE=postgres
