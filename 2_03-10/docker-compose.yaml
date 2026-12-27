@@ -3,13 +3,9 @@ services:
   frontend:
     container_name: frontend
     image: evilbunny666/example-frontend
-    ports:
-      - 5001:5001
   backend:
     container_name: backend
     image: evilbunny666/example-backend
-    ports:
-      - 8080:8080
     environment:
       - REQUEST_ORIGIN=http://localhost:8000
       - REDIS_HOST=redis
