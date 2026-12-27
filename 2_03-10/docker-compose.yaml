@@ -30,5 +30,6 @@ services:
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=example
-      - POSTGRES_HOST=localhost
       - POSTGRES_DATABASE=postgres
+    volumes:
+      - ./database:/var/lib/postgresql
